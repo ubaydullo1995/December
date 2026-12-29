@@ -3,11 +3,33 @@ import './App.css'
 
 function App() {
   const [text, setText] = useState('')
-  const [todo, setTodos] = useState([])
+  const [todos, setTodos] = useState([])
 
   function handleAdd(e){
     e.preventDefault();
     const trimmed = text.trim
+    if(!trimmed) return;
+
+    const newData = {
+      id: Date.now(),
+      title: trimmed,
+      done: false
+    }
+
+    setTodos([newTodo, ...todos]);
+    setText("");
+  }
+
+  function handleToogle(id){
+    setTodos(
+      todos.map((todo) => 
+        todo.id === id ? {...todo, done: !todo.done} : todo
+      )
+    )
+  }
+
+  function handleDelete(id) {
+    setTodos(todos.filter((todo) => todo.id === id))
   }
 
   return (
@@ -18,33 +40,17 @@ function App() {
         <input 
         type="text" 
         value={text}
-        // onChange={(e) => setText}
+        onChange={(e) => setText(e.target.value)}
         placeholder='Новая задача...'
         style={{flex: 1, padding: 8}}
         />
         <button type='submit'>Добавить</button>
       </form>
-      <ul>
-        <li
-        key={todo.id}
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-          padding: '8px 0',
-          borderBottom: '1px solid #eee'
-        }}
-        >
-          <input type="checkbox"
-          checked={todo.done}
-          />
-          <span style={{
-            flex: 1,
-            textDecoration: todo.done ? 'line-through': 'none',
-            color: todo.done ? '#888' : '#111',
-          }}> todo.title </span>
-          <button>Удалить</button>
-        </li>
+      <ul 
+      style={{listStyle: 'none', padding: 0, marginTop: 20}}>
+        {todos.map((todo) =>)
+          
+        }
       </ul>
     </div>
   )
