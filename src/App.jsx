@@ -7,20 +7,20 @@ function App() {
 
   function handleAdd(e){
     e.preventDefault();
-    const trimmed = text.trim
+    const trimmed = text.trim()
     if(!trimmed) return;
 
-    const newData = {
+    const newDate = {
       id: Date.now(),
       title: trimmed,
       done: false
     }
 
-    setTodos([newTodo, ...todos]);
+    setTodos([newDate, ...todos]);
     setText("");
   }
 
-  function handleToogle(id){
+  function handleToggle(id){
     setTodos(
       todos.map((todo) => 
         todo.id === id ? {...todo, done: !todo.done} : todo
@@ -29,11 +29,11 @@ function App() {
   }
 
   function handleDelete(id) {
-    setTodos(todos.filter((todo) => todo.id === id))
+    setTodos(todos.filter((todo) => todo.id !== id))
   }
 
   return (
-    <div style={{ maxWidth: 420, margin: '40px aut', fontFamily: 'sans-serif'}}>
+    <div style={{ maxWidth: 420, margin: '40px auto', fontFamily: 'sans-serif'}}>
       <h1>Мои задачи</h1>
 
       <form onSubmit={handleAdd} style={{display: 'flex', gap: 8}}>
@@ -46,11 +46,34 @@ function App() {
         />
         <button type='submit'>Добавить</button>
       </form>
-      <ul 
-      style={{listStyle: 'none', padding: 0, marginTop: 20}}>
-        {todos.map((todo) =>)
-          
-        }
+      <ul style={{listStyle: 'none', padding: 0, marginTop: 20}}>
+        {todos.map((todo) =>(
+          <li
+          key={todo.id}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              padding: '8px 0',
+              borderBottom: '1px solid #eee'
+            }}
+          >
+            <input type='checkbox'
+            checked={todo.done}
+            onChange={() => handleToggle(todo.id)}
+            />
+            <span
+            style={{
+              flex: 1,
+              textDecoration: todo.done ? 'line-through' : 'none',
+              color: todo.done ? '#888' : '#111',
+            }}
+            >
+              {todo.title}
+            </span>
+            <button onClick={() => handleDelete(todo.id)}>Удалить</button>
+          </li>
+         ))} 
       </ul>
     </div>
   )
